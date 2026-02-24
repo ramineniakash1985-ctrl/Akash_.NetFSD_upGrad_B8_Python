@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>document</title>
+    <style>
+        body{
+            background-image: linear-gradient(red, white 70%);
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body onload="on_load()">
+
+    <center>
+        <h2> My  Notes</h2>
+
+    <textarea id="note_id" rows="8" cols="40" ></textarea>
+    <br><br>
+
+    <button onclick="saveNote()" type="submit">submit</button>
+
+    <button onclick="clearNote()">Clear</button>
+    </center>
+
+    <script>
+        function saveNote() {
+            let note = document.getElementById("note_id").value;
+            localStorage.setItem("mynotes", note);
+            alert("Note Saved Successfully!");
+        }
+
+        function on_load() {
+            let savedNote = localStorage.getItem("mynotes");
+            if (savedNote !== null) {
+                document.getElementById("note_id").value = savedNote;
+            }
+        }
+
+        function clearNote() {
+            localStorage.removeItem("mynotes");
+            document.getElementById("note_id").value = "";
+            alert("Note Cleared!");
+        }
+    </script>
+
+</body>
+</html>
